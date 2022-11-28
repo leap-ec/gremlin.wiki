@@ -20,7 +20,8 @@ Here we describe the YAML configuration file format.
     This allows for defining global variables and setting any other state.  Can be used an alternative to `imports` for importing modules.
 
     The original motivation for `preamble` was to allow for creating Dask `clients` that could be later used for distributed, parallel fitness evaluations.
-* `pipeline`
+* `pipeline` -- define the sequence of LEAP pipeline operators to create offspring
+    LEAP relies on a sequence of python functions, or [pipeline operators](https://leap-gmu.readthedocs.io/en/develop/concepts.html#operator-pipeline), to create offspring from a set of parents.  This section of the config file provides a list of these functions. However, these sequences will be different based on whether `bygen` or `async` run configurations are used, and which is described in more detail in their respective sections that follow.
 
 ## By-generation parameters
 
