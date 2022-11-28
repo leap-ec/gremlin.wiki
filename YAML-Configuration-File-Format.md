@@ -30,5 +30,12 @@ Here we describe the YAML configuration file format.
 
 ## Asynchronous steady-state parameters
 
+* init_pop_size: The size of the initial population to start the run
+* max_births: What is the budget for creating individuals (includes `init_pop_size` as births)
+* ind_file: optional CSV file for writing individuals as they are evaluated
+* ind_file_probe:  optional functor or function for writing `ind_file`
+* scheduler_file: optional Dask scheduler filename 
+    If no dask scheduler file is specified, assume dask workers are per-core on localhost with_client
+
 ## Stacking multiple config files
 
