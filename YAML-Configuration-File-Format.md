@@ -4,18 +4,22 @@ Here we describe the YAML configuration file format.
 
 ## General evolutionary algorithm parameters
 
-* `pop_size`
-    This dictates the EA population size.
-* `algorithm`
+* `pop_size` -- This dictates the EA population size.
+* `algorithm` -- Whether to run by generation or asynchronously
     This parameter is either the string `bygen` or `async`.  If the former, then a standard by-generation approach is used.  If the latter, then an asynchronous steady-state EA is used.  Both of these have their own respective parameters, which are detailed later.
-* `problem`
-* `representation`
+* `problem` -- What LEAP `Problem` sub-class to use.
+    The user must supply a LEAP [`Problem`](https://leap-gmu.readthedocs.io/en/develop/problem.html) sub-class. This class determines what happens when an individual is evaluated and how individuals are compared.
+* `representation` -- What LEAP `Representation` sub-class to use.
+    Gremlin needs to know how to initialize [`Individuals`](https://leap-gmu.readthedocs.io/en/develop/individuals.html) and to decode their genomes into phenomes to pass to the given `Problem` during evaluation. Optionally, any new `Individual` sub-class will also need to be conveyed. [`Representation`](https://leap-gmu.readthedocs.io/en/develop/representation.html#representation-convenience-class) is a convenience wrapper class where  a LEAP [`Decoder`](https://leap-gmu.readthedocs.io/en/develop/decoders.html), `initializer`, and optionally a new `Individual` subclass are specified. 
 * `pop_file`
 * `imports`
 * `preamble`
 * `pipeline`
 
 ## By-generation parameters
+
+* `max_generation` -- maximum generations for which to run
+* `k_elites` -- how many elites carry over from generation to generation?
 
 ## Asynchronous steady-state parameters
 
