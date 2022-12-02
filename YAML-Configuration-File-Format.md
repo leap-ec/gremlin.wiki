@@ -1,8 +1,7 @@
-(Relevant for Gremlin version v0.5 onwards.)
+# Gremlin YAML Configuration File Parameters
+(Relevant for Gremlin version v0.5 (develop) onwards.)
 
-How `gremlin` runs is dictated by YAML configuration files, which contain run-time parameters that control how the program behaves.  For example, the evolutionary algorithm population sizes and the number of generations are specified in these files.  Moreover, [LEAP](https://github.com/AureumChaos/LEAP) related parameters are given in these config files, such as LEAP `Problem` and `Representation` classes as well as the sequence of LEAP pipeline operators for creating new individuals.
-
-Here we describe the YAML configuration file format.
+Here we describe the YAML configuration file parameters. How to set up such configuration  files is described [here](Setting-Up-Configuration-Files.md).
 
 ## General evolutionary algorithm parameters
 
