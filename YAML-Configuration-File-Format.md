@@ -37,19 +37,3 @@ Here we describe the YAML configuration file parameters. How to set up such conf
 * `ind_file_probe`:  _optional_ functor or function for writing `ind_file`
 * `scheduler_file`: _optional_ Dask scheduler filename 
     If no dask scheduler file is specified, assume dask workers are per-core on localhost
-
-## Stacking multiple config files
-
-Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
-
-Another handy feature that OmegaConf provides is [substituting environment variable values](https://omegaconf.readthedocs.io/en/2.1_branch/custom_resolvers.html#oc-env) while parsing the YAML config files. For example, Gremlin runs may be controlled by a shell script that uses an environment variable, `SCHEDULER_FILE`, describing what dask scheduler file to use.  So the `async` section of a corresponding config file may look like this:
-
-```yaml
-async: # parameters for asynchronous steady-state EA
-  init_pop_size: ${pop_size}
-  max_births: 24
-  ind_file: inds.csv # optional file for writing individuals as they are evaluated
-  scheduler_file: ${oc.env:SCHEDULER_FILE}
-```
-
-So, the value for the environment variable `SCHEDULER_FILE` would be assigned to `async.scheduler_file`.
