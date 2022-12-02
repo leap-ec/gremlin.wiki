@@ -1,3 +1,5 @@
+(Relevant for Gremlin version v0.3 onwards.)
+
 How `gremlin` runs is dictated by YAML configuration files, which contain run-time parameters that control how the program behaves.  For example, the evolutionary algorithm population sizes and the number of generations are specified in these files.  Moreover, [LEAP](https://github.com/AureumChaos/LEAP) related parameters are given in these config files, such as LEAP `Problem` and `Representation` classes as well as the sequence of LEAP pipeline operators for creating new individuals.
 
 Here we describe the YAML configuration file format.
@@ -39,4 +41,16 @@ Here we describe the YAML configuration file format.
 
 ## Stacking multiple config files
 
-Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files.  This allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
+Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
+
+Another handy feature that OmegaConf provides is substituting environment variable values while parsing the YAML config files. For example, Gremlin runs may be controlled by a shell script that uses an environment variable, `SCHEDULER_FILE`, describing what dask scheduler file to use.  So the `async` section of a corresponding config file may look like this:
+
+```yaml
+async: # parameters for asynchronous steady-state EA
+  init_pop_size: ${pop_size}
+  max_births: 24
+  ind_file: inds.csv # optional file for writing individuals as they are evaluated
+  scheduler_file: ${oc.env:SCHEDULER_FILE}
+```
+
+So, the value for the environment variable `SCHEDULER_FILE` would be assigned to `async.scheduler_file`.
