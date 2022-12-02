@@ -15,9 +15,9 @@ Here we describe the YAML configuration file format.
     Gremlin needs to know how to initialize [`Individuals`](https://leap-gmu.readthedocs.io/en/develop/individuals.html) and to decode their genomes into phenomes to pass to the given `Problem` during evaluation. Optionally, any new `Individual` sub-class will also need to be conveyed. [`Representation`](https://leap-gmu.readthedocs.io/en/develop/representation.html#representation-convenience-class) is a convenience wrapper class where  a LEAP [`Decoder`](https://leap-gmu.readthedocs.io/en/develop/decoders.html), `initializer`, and optionally a new `Individual` subclass are specified. 
 * `pop_file` -- where to write out snapshots of the population in CSV format
     This would be per-generation with the `bygen` mode, or for every N evaluated individuals for `async`. 
-* `imports` -- list of modules to be imported
+* `imports` -- _optional_ list of modules to be imported
    This is to accommodate resolving dependencies.
-* `preamble` -- Free-form block of python code executed before anything else
+* `preamble` -- _optional_ free-form block of python code executed before anything else
 
     This allows for defining global variables and setting any other state.  Can be used an alternative to `imports` for importing modules.
 
@@ -28,7 +28,7 @@ Here we describe the YAML configuration file format.
 ## By-generation parameters
 
 * `max_generation` -- maximum generations for which to run
-* `k_elites` -- how many elites carry over from generation to generation?
+* `k_elites` -- _optional_ variable dictating how many elites carry over from generation to generation
 
 ## Asynchronous steady-state parameters
 
