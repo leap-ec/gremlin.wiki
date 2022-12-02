@@ -30,12 +30,13 @@ Here we describe the YAML configuration file format.
 
 ## Asynchronous steady-state parameters
 
-* init_pop_size: The size of the initial population to start the run
-* max_births: What is the budget for creating individuals (includes `init_pop_size` as births)
-* ind_file: optional CSV file for writing individuals as they are evaluated
-* ind_file_probe:  optional functor or function for writing `ind_file`
-* scheduler_file: optional Dask scheduler filename 
-    If no dask scheduler file is specified, assume dask workers are per-core on localhost with_client
+* `init_pop_size`: The size of the initial population to start the run
+* `max_births`: What is the budget for creating individuals (includes `init_pop_size` as births)
+* `ind_file`: _optional_ CSV file for writing individuals as they are evaluated
+* `ind_file_probe`:  _optional_ functor or function for writing `ind_file`
+* `scheduler_file`: _optional_ Dask scheduler filename 
+    If no dask scheduler file is specified, assume dask workers are per-core on localhost
 
 ## Stacking multiple config files
 
+Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files.  This allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
