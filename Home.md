@@ -11,7 +11,7 @@ perform better for those sets.
 ![2022 R&D 100 Award Winner](https://github.com/markcoletti/gremlin/blob/main/RD100_2022_Winner_Logo-small.png) Gremlin is a [2022 R&D 100 Award Winner!](https://www.rdworldonline.com/rd-100-winners-for-2022-are-announced/)
 
 ## Requires
-* Python 3.[78]
+* Python 3.([789])|(10)
 * [LEAP https://github.com/AureumChaos/LEAP](https://github.com/AureumChaos/LEAP), `develop` branch.
 
 ## Installation
@@ -42,7 +42,7 @@ async: # parameters for asynchronous steady-state EA
   ind_file_probe: probe.log_ind # optional functor or function for writing ind_file
 
 pop_file: pop.csv # where we will write out each generation in CSV format
-problem: problem.QLearnerBalanceProblem("${env:GREMLIN_QLEARNER_CARTPOLE_MODEL_FPATH}")
+problem: problem.QLearnerBalanceProblem("${oc.env:GREMLIN_QLEARNER_CARTPOLE_MODEL_FPATH}")
 representation: representation.BalanceRepresentation()
 preamble: |
   import probe # need to import our probe.py so that LEAP sees our probe pipeline operator
