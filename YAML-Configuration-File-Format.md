@@ -38,4 +38,5 @@ Here we describe the YAML configuration file parameters. How to set up such conf
 * `scheduler_file`: _optional_ Dask scheduler filename 
     If no dask scheduler file is specified, assume dask workers are per-core on localhost
 * `with_client`: _optional_ text block of python code intended to be executed "with the client"
+
     E.g., `client.wait_for_workers(5)` to wait for five dask workers before proceeding
