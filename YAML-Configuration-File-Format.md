@@ -39,4 +39,13 @@ Here we describe the YAML configuration file parameters. How to set up such conf
     If no dask scheduler file is specified, assume dask workers are per-core on localhost
 * `with_client`: _optional_ text block of python code intended to be executed "with the client"
 
-    E.g., `client.wait_for_workers(5)` to wait for five dask workers before proceeding
+```yaml
+async: # parameters for asynchronous steady-state EA
+    init_pop_size: ${pop_size} # default to pop size, but can be set to the number of dask workers
+    max_births: 100
+    ind_file: inds.csv # optional file for writing individuals as they are evaluated
+    ind_file_probe: probe.log_ind # optional functor or function for writing ind_file
+    with_client: |
+        client.wait_for_workers(5)
+        print('We have at least five workers, so proceeding')
+```
