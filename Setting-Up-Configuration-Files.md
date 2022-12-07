@@ -13,10 +13,10 @@ Another handy feature that OmegaConf provides is [substituting environment varia
 
 ```yaml
 async: # parameters for asynchronous steady-state EA
-init_pop_size: ${pop_size}
-max_births: 24
-ind_file: inds.csv # optional file for writing individuals as they are evaluated
-scheduler_file: ${oc.env:SCHEDULER_FILE}
+    init_pop_size: ${pop_size}
+    max_births: 24
+    ind_file: inds.csv # optional file for writing individuals as they are evaluated
+    scheduler_file: ${oc.env:SCHEDULER_FILE}
 ```
 
 So, the value for the environment variable `SCHEDULER_FILE` would be assigned to `async.scheduler_file`.
