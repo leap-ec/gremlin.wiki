@@ -52,6 +52,8 @@ async: # parameters for asynchronous steady-state EA
 
 ## Example config files
 
+### Example config file for by-generation EAs, config.yml
+
 ```yaml
 # Gremlin config file for MNIST example
 #
@@ -78,3 +80,34 @@ pipeline:
 The above config file sets up a Gremlin run for a by-generation EA, as denoted by the `algorithm: bygen`, for finding deficiencies in a model that recognizes handwritten digits from the MNIST dataset. `pop_size` dictates that there will be seven parents that generate seven offspring (because that's how a traditional genetic algorithm works -- i.e., N parents will generate N offspring).  Since this is a by-generational EA, the `bygen` section indicates that the run will go for five generations and that we will keep two of the best from generation to generation.  (If we do not keep any of the best, then we risk losing some of the best parents. That is, then the offspring would completely replace all the parents for the next generation, including possibly some of the best individuals that were parents.) A `MNISTProblem` object will be the LEAP `Problem` instance that will be used to evaluate individuals and to compare two arbitrary individuals.  A `Representation` is specified, which specifies the means for decoding individuals' genomes into problem-relevant values, how to initialize new individuals, and what LEAP `Individual` subclass to use, if any.  Each generation of individuals will be written in CSV format to `pop.csv`.  Since we use a probe to write out every individual to `inds.csv` we need to import the corresponding `probe` module, which we do in the `preamble`.
 
 Finally, we specify a sequence of LEAP pipeline operators that use tournament selection to select parents, which are then cloned to make offspring, which are then mutated, evaluated, printed to `inds.csv` and then collected in a "sink" that's the same size as the number of parents.  I.e., `${pop_size}` substitutes the `pop_size` configuration parameter given earlier in the config file.
+
+### Example config file for ASEAs, async.yml
+
+```yaml
+#
+# Used for running MNIST example with an asynchronous steady-state EA
+#
+# gremlin.py config.yml async.yml
+#
+algorithm: async
+async: # parameters for asynchronous steady-state EA
+  init_pop_size: ${pop_size} # default to pop size, but can be set to the number of dask workers
+  max_births: 100
+  ind_file: inds.csv # optional file for writing individuals as they are evaluated
+  ind_file_probe: probe.log_ind # optional functor or function for writing ind_file
+  # scheduler_file: if no dask scheduler file is specified, assume dask workers are per-core on localhost
+  with_client: |
+    client.wait_for_workers(1)
+    print('We have at least one worker, so proceeding')
+pipeline:
+  - ops.random_selection # randomly select from pool of prospective parents
+  - ops.clone
+  - mutate_randint(expected_num_mutations=1, bounds=representation.MNISTRepresentation.genome_bounds)
+  - ops.pool(size=1) # for ASEA needs to be one since we're asynchronous assigning a single offspring to a worker to be evaluated
+```
+
+This is an example config file for an asynchronous, steady-state EA that uses Dask to distribute parallel evaluations.  The comment suggests "stacking" this configuration on top of the previous config file, which means some of the parameters from the first config file will be "inherited", such as `pop_size`.  That is, by invoking `gremlin.py config.yml async.yml`, `async.yml` will be merged into the config systems found in `config.yml`.   This also means that some configurations, such as the `pipeline`, will be overwritten by this config file.
+
+The biggest difference is that the `algorithm` is now set to `async`, which means we have to specify a corresponding `async` section.  There, we set the size of the initial population, but have it default to `pop_size`, which was set in `config.yml`.  We will run until 100 individuals have been created, including those found in the initial population.  We will capture all created individuals in `inds.csv`.  We also splice in a Dask call in `with_client` to wait until we have at least one registered Dask worker before proceeding.
+
+The `pipeline` is very different from that for the by-generation algorithm.  Here the goal is to create a single offspring that will be used to be assigned to a Dask worker that finished evaluating an individual, and so is looking for work.  In this case, we randomly selected a parent from the pool of existing parents, clone it, apply mutation, and then use `pool` to "pull" to drive this offspring creation process. 
