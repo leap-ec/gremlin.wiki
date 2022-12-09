@@ -49,3 +49,32 @@ async: # parameters for asynchronous steady-state EA
         client.wait_for_workers(5)
         print('We have at least five workers, so proceeding')
 ```
+
+## Example config files
+
+```yaml
+# Gremlin config file for MNIST example
+#
+# Usage:
+#     $ gremlin.py config.yml
+pop_size: 7
+algorithm: bygen
+bygen: # parameters that only make sense for a by-generation EA
+  max_generations: 5
+  k_elites: 2 # optional parameter for specifying the number (k) elites we keep per generation
+problem: problem.MNISTProblem()
+representation: representation.MNISTRepresentation()
+pop_file: pop.csv # where we will write out each generation in CSV format
+preamble: |
+  import probe # need to import our probe.py so that LEAP sees our probe pipeline operator
+pipeline:
+  - ops.tournament_selection
+  - ops.clone
+  - mutate_randint(expected_num_mutations=1, bounds=representation.MNISTRepresentation.genome_bounds)
+  - ops.evaluate
+  - probe.IndividualProbeCSV('inds.csv') # our own probe to see every single created offspring
+  - ops.pool(size=${pop_size})
+```
+The above config file sets up a Gremlin run for a by-generation EA, as denoted by the `algorithm: bygen`, for finding deficiencies in a model that recognizes handwritten digits from the MNIST dataset. `pop_size` dictates that there will be seven parents that generate seven offspring (because that's how a traditional genetic algorithm works -- i.e., N parents will generate N offspring).  Since this is a by-generational EA, the `bygen` section indicates that the run will go for five generations and that we will keep two of the best from generation to generation.  (If we keep any of the best, then we risk losing some of the best parents. That is, then the offspring would completely replace all the parents for the next generation, including possibly some of the best individuals that were parents.) A `MNISTProblem` object will be the LEAP `Problem` instance that will be used to evaluate individuals and to compare two arbitrary individuals.  A `Representation` is specified, which specifies the means for decoding individuals' genomes into problem-relevant values, how to initialize new individuals, and what LEAP `Individual` subclass to use, if any.  Each generation of individuals will be written in CSV format to `pop.csv`.  Since we use a probe to write out every individual to `inds.csv` we need to import the corresponding `probe` module, which we do in the `preamble`.
+
+Finally, we specify a sequence of LEAP pipeline operators that use tournament selection to select parents, which are then cloned to make offspring, which are then mutated, evaluated, printed to `inds.csv` and then collected in a "sink" that's the same size as the number of parents.  I.e., `${pop_size}` substitutes the `pop_size` configuration parameter given earlier in the config file.
