@@ -7,7 +7,7 @@ How `gremlin` runs is dictated by YAML configuration files, which contain run-ti
 
 Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
 
-## Using enviornment variables in config files
+## Using environment variables in config files
 
 Another handy feature that OmegaConf provides is [substituting environment variable values](https://omegaconf.readthedocs.io/en/2.1_branch/custom_resolvers.html#oc-env) while parsing the YAML config files. For example, Gremlin runs may be controlled by a shell script that uses an environment variable, `SCHEDULER_FILE`, describing what dask scheduler file to use.  So the `async` section of a corresponding config file may look like this:
 
