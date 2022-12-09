@@ -29,7 +29,7 @@ run-time characteristics. `gremlin` will parse the YAML file and generate a
 CSV file containing the individuals from the run.  This CSV file should 
 contain information that can be exploited to tune training data.
 
-More information on how to create a configuration file can be found [here](Setting-Up-Configuration-Files) and a
+More information on how to create a configuration file can be found [here](Setting-Up-Configuration-Files), and a
 detailed documentation of the configuration parameters, as well as examples, can be found [here](YAML-Configuration-File-Format).
 
 ## Examples
