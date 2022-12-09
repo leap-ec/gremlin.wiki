@@ -18,6 +18,7 @@ There are also some ancillary or optional config file components:
 * A block of python code for importing modules and defining functions and variables needed elsewhere
 * If using the ASEA you can define a block of code to be executed with the Dask client.
 
+All of the config file parameters are described [here](YAML-Configuration-File-Format).
 
 ## Stacking multiple config files
 
