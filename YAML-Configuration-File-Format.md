@@ -111,3 +111,24 @@ This is an example config file for an asynchronous, steady-state EA that uses Da
 The biggest difference is that the `algorithm` is now set to `async`, which means we have to specify a corresponding `async` section.  There, we set the size of the initial population, but have it default to `pop_size`, which was set in `config.yml`.  We will run until 100 individuals have been created, including those found in the initial population.  We will capture all created individuals in `inds.csv`.  We also splice in a Dask call in `with_client` to wait until we have at least one registered Dask worker before proceeding.
 
 The `pipeline` is very different from that for the by-generation algorithm.  Here the goal is to create a single offspring that will be used to be assigned to a Dask worker that finished evaluating an individual, and so is looking for work.  In this case, we randomly selected a parent from the pool of existing parents, clone it, apply mutation, and then use `pool` to "pull" to drive this offspring creation process. 
+
+### Example config file for debugging, config_debug.yml
+
+```yaml
+# Gremlin config file for MNIST example
+#
+# config_debug.yml just overrides the pop_size, max_generations, and k_elites
+#
+# Essentially this is for running with a very small population just to step
+# through the debugger, and also demonstrates how consecutive YAML config files
+# override command-line predecessors.
+#
+# Usage:
+#     $ gremlin.py config.yml config_debug.yml
+pop_size: 1
+bygen: # parameters that only make sense for a by-generation EA
+  max_generations: 1
+  k_elites: 0
+```
+
+This shows how one can temporarily "stack" another configuration file to facilitate debugging Gremlin runs.  In this case, `config_debug.yml` is intended to override some of the configuration parameters found in `config.yml` to generate one random parent that creates one offspring and then stops; this configuration is so small because we only need to override a handful of parameters while keeping all the original values found in `config.yml`.  This is good way to "pulse" one cycle of a by-generational EA to observe how individuals are randomly initialized, selected, and offspring created.
