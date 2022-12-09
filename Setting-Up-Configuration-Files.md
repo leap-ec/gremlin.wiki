@@ -1,6 +1,22 @@
 # Setting Up YAML Configuration Files 
 
-How `gremlin` runs is dictated by YAML configuration files, which contain run-time parameters that control how the program behaves.  For example, the evolutionary algorithm population sizes and the number of generations are specified in these files.  Moreover, [LEAP](https://github.com/AureumChaos/LEAP) related parameters are given in these config files, such as LEAP `Problem` and `Representation` classes as well as the sequence of LEAP pipeline operators for creating new individuals.
+How `gremlin` runs is dictated by YAML configuration files, which contain run-time parameters that control how the program behaves.  For example, the evolutionary algorithm (EA) population sizes and the number of generations are specified in these files.  Moreover, [LEAP](https://github.com/AureumChaos/LEAP) related parameters are given in these config files, such as LEAP `Problem` and `Representation` classes as well as the sequence of LEAP pipeline operators for creating new individuals.
+
+Generally, Gremlin needs the following things in a config file:
+
+* A LEAP `Problem` class
+* A LEAP `Representation` class
+* Are you wanting a by-generational evolutionary algorithm, or an asynchronous, steady-state EA (ASEA)?
+    * Depending on which algorithm you select, there will be associated mandatory config parameters, which we'll describe later
+* Where are you going to write output?
+* A sequence of LEAP pipeline operators for creating offspring
+* Define population sizes
+* Definie a run budget, either by generations or births, depending on which algorithm is selected
+
+There are also some ancillary or optional config file components:
+
+* A block of python code for importing modules and defining functions and variables needed elsewhere
+* If using the ASEA you can define a block of code to be executed with the Dask client.
 
 
 ## Stacking multiple config files
