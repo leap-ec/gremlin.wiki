@@ -45,6 +45,11 @@ $ gremlin config.yml
 
 ## Versions
 
+More detailed explanations for version changes can be found in `CHANGELOG`.
+
+* `v0.5`, 1/27/23
+  * Main installed executable now `gremlin` and not `gremlin.py`. Added 
+    optional `async.with_client` config section. Improvements made to `setup.py`.
 * `v0.4`, 9/30/22
   * Added config variable `async.with_client` that allows for interacting 
     with Dask before the EA runs; e.g., `client.wait_for_workers()` or 
