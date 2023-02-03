@@ -47,7 +47,7 @@ $ gremlin config.yml
 
 More detailed explanations for version changes can be found in `CHANGELOG`.
 
-* `v0.5`, 1/27/23
+* `v0.5`, 2/3/23
   * Main installed executable now `gremlin` and not `gremlin.py`. Added 
     optional `async.with_client` config section. Improvements made to `setup.py`.
 * `v0.4`, 9/30/22
