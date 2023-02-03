@@ -5,8 +5,9 @@ How `gremlin` runs is dictated by YAML configuration files, which contain run-ti
 Generally, Gremlin needs the following things in a config file:
 
 * A LEAP [`Problem`](https://leap-gmu.readthedocs.io/en/develop/problem.html) sub-class
-* A LEAP `Representation` class
-* Are you wanting a by-generational evolutionary algorithm, or an asynchronous, steady-state EA (ASEA)?
+* A LEAP [`Representation`](https://leap-gmu.readthedocs.io/en/latest/representation.html) class
+* Are you wanting a [by-generational evolutionary algorithm](https://leap-gmu.readthedocs.io/en/latest/leap_ec.html#leap_ec.algorithm.generational_ea), or an 
+  [asynchronous, steady-state EA (ASEA)](https://leap-gmu.readthedocs.io/en/latest/distributed.html#asynchronous-fitness-evaluations)?
     * Depending on which algorithm you select, there will be associated mandatory config parameters, which we'll describe later
 * Where are you going to write output?
 * A sequence of LEAP [pipeline operators](https://leap-gmu.readthedocs.io/en/develop/concepts.html#operator-pipeline) for creating offspring
