@@ -5,7 +5,16 @@ How `gremlin` runs is dictated by YAML configuration files, which contain run-ti
 
 ## Stacking multiple config files
 
-Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly; in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
+Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly. Here is an examle `debug.yml`:
+
+```yaml
+pop_size: 1
+bygen:
+    max_generations: 1
+    k_elites: 0
+```
+
+in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
 
 ## Using enviornment variables in config files
 

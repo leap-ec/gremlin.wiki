@@ -24,10 +24,33 @@ Here we describe the YAML configuration file parameters. How to set up such conf
 * `pipeline` -- define the sequence of LEAP pipeline operators to create offspring
     LEAP relies on a sequence of python functions, or [pipeline operators](https://leap-gmu.readthedocs.io/en/develop/concepts.html#operator-pipeline), to create offspring from a set of parents.  This section of the config file provides a list of these functions. However, these sequences will be different based on whether `bygen` or `async` run configurations are used, and which is described in more detail in their respective sections that follow.
 
+```YAML
+pop_size: 7
+algorithm: bygen # or async for asynchronous steady-state EA
+problem: problem.MYproblem()
+representation: representation.MYRepresentation()
+pop_file: pop.csv # where we will write out each generation in CSV format
+preamble: |
+    import probe # need to import our probe.py so that LEAP sees our probe pipeline operator
+pipeline:
+    - ops.tournament_selection
+    - ops.clone
+    - mutate_randint(expected_num_mutations=1, bounds=representation.MYRepresentation.genome_bounds)
+    - ops.evaluate
+    - probe.IndividualProbeCSV('inds.csv') # our own probe to see every single created offspring
+    - ops.pool(size=${pop_size})
+```
+
 ## By-generation parameters
 
 * `max_generation` -- maximum generations for which to run
 * `k_elites` -- _optional_ variable dictating how many elites carry over from generation to generation
+
+```yaml
+bygen: # parameters that only make sense for a by-generation EA
+    max_generations: 5
+    k_elites: 2
+```
 
 ## Asynchronous steady-state parameters
 
