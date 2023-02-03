@@ -32,7 +32,9 @@ bygen:
     k_elites: 0
 ```
 
-in that case, `debug.yml` would set the `init_pop_size` to one and the `max_births` to two (one for the single random initial parent and for the offspring it generates) if the `async` method was being used.
+in that case, `debug.yml` would set the `pop_size` to one and the 
+`max_generations` to two (one for the single random initial parent and for the 
+offspring it generates) if the `bygen` method was being used.
 
 ## Using environment variables in config files
 
