@@ -23,7 +23,8 @@ All of the config file parameters are described [here](YAML-Configuration-File-F
 
 ## Stacking multiple config files
 
-Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly. Here is an examle `debug.yml`:
+Gremlin uses [omegaconf](https://pypi.org/project/omegaconf/) to parse the 
+YAML config files, which allows for merging multiple YAML config files.  For example: `gremlin.py default.yml debug.yml`  In this case, the config parameters in `debug.yml` will overwrite existing config parameters in `default.yml` or add new ones.  This is useful, say, when one wants to temporarily have runs that have an initial random population of a single individual that creates just one offspring to check that new offspring are created correctly. Here is an example `debug.yml`:
 
 ```yaml
 pop_size: 1
