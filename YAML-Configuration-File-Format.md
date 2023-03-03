@@ -51,10 +51,7 @@ pipeline:
 
 Gremlin uses's LEAP's distributed fitness evaluation capabilities provided 
 by Dask, and there is a separate configuration section, `distributed`, for 
-dictating how Dask is used.
-
-All Dask related options are under `distributed` for which there are currently
-two sub-options:
+dictating how Dask is used. `distributed` has two sub-options:
 
 * `client` -- This specifies the Dask Client you want to use by giving the 
   Client constructor call along with any arguments. **This is a mandatory 
