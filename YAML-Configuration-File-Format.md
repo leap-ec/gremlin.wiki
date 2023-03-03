@@ -15,12 +15,18 @@ Here we describe the YAML configuration file parameters. How to set up such conf
 * `pop_file` -- where to write out snapshots of the population in CSV format
     This would be per-generation with the `bygen` mode, or for every N evaluated individuals for `async`. 
 * `imports` -- _optional_ list of modules to be imported
-   This is to accommodate resolving dependencies.
+   This is to accommodate resolving dependencies.  **This may be deprecated in 
+  the future since such imports can be done in the `preamble` section more 
+  flexibly.**
 * `preamble` -- _optional_ free-form block of python code executed before anything else
 
     This allows for defining global variables and setting any other state.  Can be used an alternative to `imports` for importing modules.
 
-    The original motivation for `preamble` was to allow for creating Dask `clients` that could be later used for distributed, parallel fitness evaluations.
+    The original motivation for `preamble` was to allow for creating Dask 
+  `clients` that could be later used for distributed, parallel fitness 
+  evaluations.  However, now such clients are defined in `distributed.
+  client`, but the `preamble` can be used to import needed modules, to 
+  define variables, and define functions.
 * `pipeline` -- define the sequence of LEAP pipeline operators to create offspring
     LEAP relies on a sequence of python functions, or [pipeline operators](https://leap-gmu.readthedocs.io/en/develop/concepts.html#operator-pipeline), to create offspring from a set of parents.  This section of the config file provides a list of these functions. However, these sequences will be different based on whether `bygen` or `async` run configurations are used, and which is described in more detail in their respective sections that follow.
 
