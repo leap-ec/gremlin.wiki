@@ -47,6 +47,57 @@ pipeline:
     - ops.pool(size=${pop_size})
 ```
 
+## Distributed fitness evaluation parameters
+
+Gremlin uses's LEAP's distributed fitness evaluation capabilities provided 
+by Dask, and there is a separate configuration section, `distributed`, for 
+dictating how Dask is used.
+
+All Dask related options are under `distributed` for which there are currently
+two sub-options:
+
+* `client` -- This specifies the Dask Client you want to use by giving the 
+  Client constructor call along with any arguments. **This is a mandatory 
+  option if you want to use any of the distributed capabilities.**  This 
+  also affords the opportunity to use a Dask Client subclass such as 
+  [SSHCluster](https://docs.dask.org/en/stable/deploying-ssh.html#dask.
+  distributed.SSHCluster) or [job queue](https://jobqueue.dask.org/en/latest/).
+* `with_client`: _optional_ text block of python code intended to be executed 
+  "with the client".  This allows for setting up Dask plugins and to do 
+  things like wait for so many Dask workers to become available before 
+  proceeding. (In the latter case, you might be on a large supercomputer 
+  like Summit, and so may want to wait until so many workers are available 
+  before beginning work.)
+* `scheduler_file`: _optional_ Dask scheduler filename.  Actually,
+  Gremlin doesn't directly look for this, but we recommend specifying the 
+  scheduler file within `distributed` to reference in setting up your 
+  `Client`, as shown below.
+
+```YAML
+distributed:
+  with_client: |
+    client.wait_for_workers(1)
+    print('We have at least one workers, so proceeding.')
+  client: Client(LocalCluster(n_workers=multiprocessing.cpu_count(),
+                               threads_per_worker=1,
+                               processes=True,
+                               silence_logs=logger.level))
+```
+
+Here's another example showing how to use a scheduler file, which is how 
+Dask has the scheduler and workers communicate.  That is, first you'd start 
+the scheduler with the specified file, and then newly spun up Dask workers 
+are pointed to that same file to find the scheduler to register for work.
+
+```YAML
+distributed:
+  with_client: |
+    client.wait_for_workers(1)
+    print('We have at least one workers, so proceeding.')
+  scheduler_file: scheduler.json
+  client: Client(scheduler_file=${distributed.scheduler_file})
+```
+
 ## By-generation parameters
 
 * `max_generation` -- maximum generations for which to run
@@ -64,9 +115,8 @@ bygen: # parameters that only make sense for a by-generation EA
 * `max_births`: What is the budget for creating individuals (includes `init_pop_size` as births)
 * `ind_file`: _optional_ CSV file for writing individuals as they are evaluated
 * `ind_file_probe`:  _optional_ functor or function for writing `ind_file`
-* `scheduler_file`: _optional_ Dask scheduler filename 
-    If no dask scheduler file is specified, assume dask workers are per-core on localhost
-* `with_client`: _optional_ text block of python code intended to be executed "with the client"
+
+
 
 ```yaml
 async: # parameters for asynchronous steady-state EA
@@ -74,9 +124,6 @@ async: # parameters for asynchronous steady-state EA
     max_births: 100
     ind_file: inds.csv # optional file for writing individuals as they are evaluated
     ind_file_probe: probe.log_ind # optional functor or function for writing ind_file
-    with_client: |
-        client.wait_for_workers(5)
-        print('We have at least five workers, so proceeding')
 ```
 
 ## Example config files
