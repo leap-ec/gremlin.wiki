@@ -40,7 +40,7 @@ training data is poorly represented.
 This can be run simply by (must be in `examples/MNIST` directory):
 
 ```
-$ gremlin config.yml
+$ gremlin config/common.yml config/bygen.yml
 ```
 
 ## Versions
