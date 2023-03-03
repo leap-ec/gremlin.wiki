@@ -159,6 +159,54 @@ The above config file sets up a Gremlin run for a by-generation EA, as denoted b
 
 Finally, we specify a sequence of LEAP pipeline operators that use tournament selection to select parents, which are then cloned to make offspring, which are then mutated, evaluated, printed to `inds.csv` and then collected in a "sink" that's the same size as the number of parents.  I.e., `${pop_size}` substitutes the `pop_size` configuration parameter given earlier in the config file.
 
+### By-generation EAs and Dask
+
+By default the `bygen` mode will _serially_ evaluate fitnesses. However, you 
+can make a few modifications to the above `bygen` configuration to use Dask 
+for distributed, concurrent fitness evaluations.  First, you'll need to add 
+a `distributed` YAML config that creates a `distributed.client`.  Gremlin 
+will detect the client and will distribute the initial random population for 
+concurrent fitness evaluation.  However, that then leaves how the 
+_offspring_ are to be similarly evaluated in parallel; to do that the 
+pipeline needs to be changed to use the `eval_pool()` pipeline operator to 
+allow for that.  And since that, in turn, needs access to the local 
+`parents` variable, that variable has been exposed to the user for use in 
+that and similar pipeline operators.
+
+The above example has been modified to show how this is done:
+
+```yaml
+distributed:
+  # Create as many workers as there are local cores; specifying the client
+  # means that Gremlin will at least take care of distributing the _initial
+  # random population_.
+  client: Client(LocalCluster(n_workers=multiprocessing.cpu_count(),
+                               threads_per_worker=1,
+                               processes=True,
+                               silence_logs=logger.level))
+pop_size: 7
+algorithm: bygen
+bygen: # parameters that only make sense for a by-generation EA
+  max_generations: 5
+  k_elites: 2 # optional parameter for specifying the number (k) elites we keep per generation
+problem: problem.MNISTProblem()
+representation: representation.MNISTRepresentation()
+pop_file: pop.csv # where we will write out each generation in CSV format
+pipeline:
+  - ops.tournament_selection
+  - ops.clone
+  - mutate_randint(expected_num_mutations=1, bounds=representation.MNISTRepresentation.genome_bounds)
+  - synchronous.eval_pool(client=client, size=len(parents))
+```
+
+We removed the `preamble` because the probe was no longer referenced in the 
+pipeline.  And we had to remove that probe because it expected to get one at 
+a time a fully evaluated individual, when that's no longer the case.  
+Moreover, `eval_pool()` combines `evaluate()` and `pool()` into a single 
+step.  That is, once it accumulates a number of offspring, it sends them to 
+Dask for fitness evaluation en masse.  Once all the evaluated offspring have 
+been gathered, it returns the results down the pipeline. 
+
 ### Example config file for ASEAs
 
 ```yaml
