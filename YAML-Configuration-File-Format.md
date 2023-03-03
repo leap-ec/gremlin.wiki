@@ -130,7 +130,7 @@ async: # parameters for asynchronous steady-state EA
 
 ## Example config files
 
-### Example config file for by-generation EAs, config.yml
+### Example config file for by-generation EAs
 
 ```yaml
 # Gremlin config file for MNIST example
@@ -159,7 +159,7 @@ The above config file sets up a Gremlin run for a by-generation EA, as denoted b
 
 Finally, we specify a sequence of LEAP pipeline operators that use tournament selection to select parents, which are then cloned to make offspring, which are then mutated, evaluated, printed to `inds.csv` and then collected in a "sink" that's the same size as the number of parents.  I.e., `${pop_size}` substitutes the `pop_size` configuration parameter given earlier in the config file.
 
-### Example config file for ASEAs, async.yml
+### Example config file for ASEAs
 
 ```yaml
 #
@@ -194,7 +194,7 @@ The biggest difference is that the `algorithm` is now set to `async`, which mean
 
 The `pipeline` is very different from that for the by-generation algorithm.  Here the goal is to create a single offspring that will be used to be assigned to a Dask worker that finished evaluating an individual, and so is looking for work.  In this case, we randomly selected a parent from the pool of existing parents, clone it, apply mutation, and then use `pool` to "pull" to drive this offspring creation process. 
 
-### Example config file for debugging, config_debug.yml
+### Example config file for debugging
 
 ```yaml
 # Gremlin config file for MNIST example
