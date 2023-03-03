@@ -65,6 +65,8 @@ dictating how Dask is used. `distributed` has two sub-options:
   proceeding. (In the latter case, you might be on a large supercomputer 
   like Summit, and so may want to wait until so many workers are available 
   before beginning work.)
+  * Note that the variable `client` will be assigned the Dask `Client` 
+    object defined in `distributed.client`.
 * `scheduler_file`: _optional_ Dask scheduler filename.  Actually,
   Gremlin doesn't directly look for this, but we recommend specifying the 
   scheduler file within `distributed` to reference in setting up your 
