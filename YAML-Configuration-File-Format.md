@@ -83,7 +83,7 @@ distributed:
 
 Here's another example showing how to use a scheduler file, which is how 
 Dask has the scheduler and workers communicate.  That is, first you'd start 
-the scheduler with the specified file, and then newly spun up Dask workers 
+a scheduler with a specified file, and then newly spun up Dask workers 
 are pointed to that same file to find the scheduler to register for work.
 
 ```YAML
@@ -94,6 +94,9 @@ distributed:
   scheduler_file: scheduler.json
   client: Client(scheduler_file=${distributed.scheduler_file})
 ```
+
+See [this](https://docs.dask.org/en/latest/deploying.html) for more information on how to set up a Dask cluster for 
+distributed, parallel fitness evaluations.
 
 ## By-generation parameters
 
