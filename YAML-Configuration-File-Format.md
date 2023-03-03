@@ -201,7 +201,7 @@ pipeline:
 
 We removed the `preamble` because the probe was no longer referenced in the 
 pipeline.  And we had to remove that probe because it expected to get one at 
-a time a fully evaluated individual, when that's no longer the case.  
+a time a fully evaluated individual, when that's no longer the case. 
 Moreover, `eval_pool()` combines `evaluate()` and `pool()` into a single 
 step.  That is, once it accumulates a number of offspring, it sends them to 
 Dask for fitness evaluation en masse.  Once all the evaluated offspring have 
