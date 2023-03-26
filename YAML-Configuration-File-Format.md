@@ -118,7 +118,8 @@ bygen: # parameters that only make sense for a by-generation EA
 * `ind_file`: _optional_ CSV file for writing individuals as they are evaluated
 * `ind_file_probe`:  _optional_ functor or function for writing `ind_file`
 * `count_nonviable`: _optional_ boolean that dictates whether non-viable 
-  individuals are counted towards the birth budget specified in `max_births`
+  individuals are counted towards the birth budget specified in `max_births`;
+  defaults to `False`
 
 
 ```yaml
