@@ -117,7 +117,8 @@ bygen: # parameters that only make sense for a by-generation EA
 * `max_births`: What is the budget for creating individuals (includes `init_pop_size` as births)
 * `ind_file`: _optional_ CSV file for writing individuals as they are evaluated
 * `ind_file_probe`:  _optional_ functor or function for writing `ind_file`
-
+* `count_nonviable`: _optional_ boolean that dictates whether non-viable 
+  individuals are counted towards the birth budget specified in `max_births`
 
 
 ```yaml
