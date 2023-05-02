@@ -12,7 +12,7 @@ perform better for those sets.
 
 ## Requires
 * Python 3.([789])|(10)
-* [LEAP https://github.com/AureumChaos/LEAP](https://github.com/AureumChaos/LEAP), `develop` branch.
+* [LEAP https://github.com/AureumChaos/LEAP](https://github.com/AureumChaos/LEAP), version 0.8+
 
 ## Installation
 
